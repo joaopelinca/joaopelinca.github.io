@@ -8,7 +8,7 @@ This is my personal portfolio website built with Jekyll and the Chirpy theme, ho
 
 ## Purpose
 
-This site is my living portfolio where I am going to document the computational skills, projects, and experiences I build throughout my academic journey in Kinesiology at the University of Calgary. It started as the final project for **KNES 381 (Computer Applications in Kinesiology)** and will continue to grow as I take on new courses, research, and opportunities.
+This site is my living portfolio, where I document the computational skills, projects, and experiences I build throughout my academic journey in Kinesiology at the University of Calgary. It started as the final project for **KNES 381 (Computer Applications in Kinesiology)** and will continue to grow as I take on new courses, research, and opportunities.
 
 ---
 
@@ -35,12 +35,15 @@ This site is my living portfolio where I am going to document the computational 
 | **Home** | Landing page with a brief introduction |
 | **About** | Academic background, skills, and interests |
 | **Projects & Skills** | Showcase of computational projects (see below) |
+| **Volunteering** | Clinical rehabilitation and adaptive sport roles |
+| **Work** | Professional experience |
+| **Categories / Tags** | Browse project posts by topic |
 
 ### Projects
 
 | Post | Description |
 |---|---|
-| [Python & Data Analysis — VO2max](/_posts/2026-04-14-python-vo2-analysis.md) | Python script analyzing breath-by-breath gas exchange data from Kaggle to identify physiological thresholds (GET, RCP). Built with NumPy, Pandas, and Matplotlib. Embedded Kaggle notebook. |
+| [Python & Data Analysis — VO₂max](/_posts/2026-04-14-python-vo2-analysis.md) | Python script analyzing breath-by-breath gas exchange data from Kaggle to identify physiological thresholds (GET, RCP). Built with NumPy, Pandas, and Matplotlib. Embedded Kaggle notebook. |
 | [MATLAB & Sensorimotor Neuroscience](/_posts/2026-04-14-matlab-sensorimotor-neuroscience.md) | MATLAB analysis of EMG signals from KNES 464. Covers the tendon vibration reflex and vestibular reflex, with figures generated from real physiological data. |
 | [Tools & Workflow](/_posts/2026-04-14-tools-and-workflow.md) | Overview of the development toolkit built throughout KNES 381 — Git, Jekyll, Python, terminal, and more. |
 
@@ -57,8 +60,7 @@ bundle install
 # Start local server
 bundle exec jekyll serve
 
-# Open in browser
-open http://localhost:4000
+# Then open http://localhost:4000 in your browser
 ```
 
 ---
@@ -67,9 +69,14 @@ open http://localhost:4000
 
 ```
 _posts/          # Project write-ups
-_tabs/           # Main navigation pages (About, Projects)
+_tabs/           # Main navigation pages (About, Projects, Volunteering, Work, ...)
+_data/           # Sidebar contact links
+_includes/       # Custom head include (loads custom.css)
 assets/
+  css/           # Custom style overrides
   img/           # Profile photo and project figures
+.github/
+  workflows/     # Build, link check and GitHub Pages deployment
 _config.yml      # Site settings (title, URL, avatar, social links)
 index.md         # Home page content
 ```
