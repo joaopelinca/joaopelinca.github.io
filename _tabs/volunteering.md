@@ -7,9 +7,9 @@ order: 3
 Volunteering has been one of the most rewarding parts of my time at the University of Calgary. These roles have given me hands-on experience in clinical rehabilitation and adaptive sport, working directly with patients and athletes of all abilities.
 
 ## Physiotherapy Assistant
-**University of Calgary Sport Medicine Centre** | Sep 2024 – Present
+**University of Calgary Sport Medicine Centre** | Sep 2024 – Apr 2026
 
-Work closely with patients to support their rehabilitation journey in a clinical sports medicine environment. Assist with the setup and application of therapeutic modalities including IFC, TENS, ultrasound, and heat/cold therapy. Guide patients through prescribed exercises while ensuring proper technique and safety. Contribute to clinic organization, equipment preparation, and smooth patient flow.
+Worked closely with patients to support their rehabilitation journey in a clinical sports medicine environment. Assisted with the setup and application of therapeutic modalities including IFC, TENS, ultrasound, and heat/cold therapy. Guided patients through prescribed exercises while ensuring proper technique and safety. Contributed to clinic organization, equipment preparation, and smooth patient flow.
 
 ---
 
