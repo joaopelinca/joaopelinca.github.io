@@ -22,3 +22,10 @@ jobs:
 
       - name: Build Jekyll site
         run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      # Check every page for broken internal links, missing images and bad HTML.
+      # External links are skipped because sites like LinkedIn block automated checks.
+      - name: Test site links
+        run: bundle exec htmlproofer _site --disable-external --ignore-urls "/^http:\/\/(127.0.0.1|0.0.0.0|localhost)/"
