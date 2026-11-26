@@ -8,7 +8,7 @@ This is my personal portfolio website built with Jekyll and the Chirpy theme, ho
 
 ## Purpose
 
-This site is my living portfolio, where I document the computational skills, projects, and experiences I build throughout my academic journey in Kinesiology at the University of Calgary. It started as the final project for **KNES 381 (Computer Applications in Kinesiology)** and will continue to grow as I take on new courses, research, and opportunities.
+This site is my living portfolio, where I document the computational skills, projects, and experiences I built during my Kinesiology degree at the University of Calgary. It started as the final project for **KNES 381 (Computer Applications in Kinesiology)** and will continue to grow as I take on new research and opportunities.
 
 ---
 

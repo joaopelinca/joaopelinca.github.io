@@ -10,7 +10,7 @@ tags: [git, github, terminal, jekyll, markdown, python, html]
 
 ## Development Tools
 
-Over the past semester, I have built a toolkit of computational and development tools, thanks in large part to Dr. John Holash and the amazing course he teaches, *KNES 381 (Computer Applications in Kinesiology)*. These are the tools I used to build this website and the projects on it.
+During the Winter 2026 semester, I built a toolkit of computational and development tools, thanks in large part to Dr. John Holash and the amazing course he teaches, *KNES 381 (Computer Applications in Kinesiology)*. These are the tools I used to build this website and the projects on it.
 
 ---
 
