@@ -3,6 +3,7 @@ layout: post
 title: "Python & Data Analysis — VO2max & Physiological Thresholds"
 date: 2026-04-14
 order: 1
+description: "A Python analysis of breath-by-breath gas exchange data that finds the gas exchange threshold and respiratory compensation point and plots them against VO₂max."
 categories: [Python, Kinesiology]
 tags: [python, matplotlib, numpy, pandas, VO2max, data analysis]
 ---

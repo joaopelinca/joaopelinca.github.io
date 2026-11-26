@@ -1,8 +1,9 @@
 ---
 layout: post
 title: "Tools & Workflow — My Development Toolkit"
-date: 2026-04-11
+date: 2026-04-14
 order: 3
+description: "The version control, web development and data analysis tools I learned in KNES 381 and used to build this site."
 categories: [Tools, Workflow]
 tags: [git, github, terminal, jekyll, markdown, python, html]
 ---
