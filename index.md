@@ -1,9 +1,7 @@
 ---
 layout: page
-title: Home
+title: Hi there!
 ---
-
-## Hi there!
 
 I'm **Joao** 👋. I built this site to share a little bit of who I am, what I've been
 working on, and where I'm headed.
