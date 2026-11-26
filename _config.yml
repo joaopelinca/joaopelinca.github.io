@@ -24,7 +24,7 @@ lang: en
 timezone: America/Edmonton
 email: jvpelinca@gmail.com
 description: >-
-  Kinesiology student at the University of Calgary. Exploring the intersection
+  Kinesiology graduate (BSc, University of Calgary). Exploring the intersection
   of human physiology, data analysis, and computational health science.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://joaopelinca.github.io" # the base hostname & protocol for your site, e.g. http://example.com
