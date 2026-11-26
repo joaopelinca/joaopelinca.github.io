@@ -4,6 +4,8 @@ icon: fas fa-hands-helping
 order: 3
 ---
 
+Volunteering has been one of the most rewarding parts of my time at the University of Calgary. These roles have given me hands-on experience in clinical rehabilitation and adaptive sport, working directly with patients and athletes of all abilities.
+
 ## Physiotherapy Assistant
 **University of Calgary Sport Medicine Centre** | Sep 2024 – Present
 
@@ -14,8 +16,7 @@ Work closely with patients to support their rehabilitation journey in a clinical
 ## Rehabilitation & Fitness Assistant
 **University of Calgary** | Jan 2023 – Apr 2023
 
-Supported individuals with physical disabilities through customized strength training and
-stretching routines. Supervised cardiovascular exercise sessions to ensure safety and effectiveness while fostering a positive and motivating environment. Developed strong communication and adaptive coaching skills within a rehabilitative fitness setting.
+Supported individuals with physical disabilities through customized strength training and stretching routines. Supervised cardiovascular exercise sessions to ensure safety and effectiveness while fostering a positive and motivating environment. Developed strong communication and adaptive coaching skills within a rehabilitative fitness setting.
 
 ---
 
