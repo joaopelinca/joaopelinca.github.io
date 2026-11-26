@@ -19,6 +19,9 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Joao V. Pelinca
+tagline: Kinesiology · Physiology · Data
+lang: en
+timezone: America/Edmonton
 email: jvpelinca@gmail.com
 description: >-
   Kinesiology student at the University of Calgary. Exploring the intersection
@@ -27,6 +30,7 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://joaopelinca.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 avatar: /assets/img/profile_picture.jpg
+social_preview_image: /assets/img/profile_picture.jpg
 
 github:
   username: joaopelinca
