@@ -13,7 +13,7 @@ somewhere, I hope you find something interesting!
 
 **Here's what you'll find here:**
 
-- 🙋 [About Me](/about_me/) — where I'm from, what I love, and what I'm working towards
+- 🙋 [About Me](/about_me/) — where I'm from and what I love
 - 🔬 [Projects & Skills](/projects/) — my work in Python, MATLAB, and other kinesiology tools
 - 🤝 [Volunteering](/volunteering/) — clinical and adaptive sport experience
 - 💼 [Work](/work/) — my professional background
