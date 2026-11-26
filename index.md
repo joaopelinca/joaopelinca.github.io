@@ -22,5 +22,5 @@ somewhere, I hope you find something interesting!
 
 ---
 
-![The Voyage of Life: Youth — Thomas Cole (1842)](/assets/img/thomascole_1.jpg)
+![The Voyage of Life: Youth — Thomas Cole (1842)](/assets/img/thomas-cole-voyage-of-life-youth.webp){: w="1600" h="1095" }
 *"The Voyage of Life: Youth" — Thomas Cole (1842). My favorite painting by my favorite painter.*
