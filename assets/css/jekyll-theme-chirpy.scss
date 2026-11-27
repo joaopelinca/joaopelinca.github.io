@@ -1,0 +1,331 @@
+---
+---
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ==========================================================================
+   Cozy farmhouse theme
+   --------------------------------------------------------------------------
+   Extends Chirpy by overriding its CSS variables (see the gem's
+   _sass/themes/_light.scss and _dark.scss for the full list).
+   Light mode = sunny farm day. Dark mode = farmhouse evening.
+   The pixel font (Pixelify Sans) is loaded in _includes/metadata-hook.html
+   and used only for headings and the site title so body text stays readable.
+   ========================================================================== */
+
+$pixel-font: 'Pixelify Sans', 'Nunito', sans-serif;
+$body-font: 'Nunito', 'Segoe UI', sans-serif; /* soft, rounded body text */
+$name-font: 'Fredoka', 'Nunito', sans-serif; /* rounded and legible for the site title */
+
+/* ---------- Palette: sunny farm day ---------- */
+@mixin cozy-light {
+  --main-bg: #f6edd6; /* parchment */
+  --mask-bg: #8a6a48;
+  --main-border-color: #e3d2ad;
+
+  --text-color: #3b2a1e;
+  --text-muted-color: #7a6450;
+  --heading-color: #4a2c14;
+  --label-color: #6b5039;
+  --blockquote-border-color: #8fb35a;
+  --blockquote-text-color: #6b5a45;
+  --link-color: #3d7a26; /* leaf green */
+  --link-underline-color: #c9dba6;
+  --button-bg: #fbf4e2;
+  --btn-border-color: #d9c39a;
+  --btn-backtotop-color: #5a3a1f;
+  --btn-backtotop-border-color: #c49a68;
+  --checkbox-checked-color: #5c9a36;
+  --img-bg: #efe2c2;
+
+  /* Sidebar: wood planks */
+  --sidebar-bg: #8a5a33;
+  --sidebar-border-color: #5e3a1d;
+  --sidebar-muted-color: #f3e3bf;
+  --sidebar-active-color: #ffd86b; /* harvest gold */
+  --sidebar-hover-bg: rgb(255 236 190 / 14%);
+  --sidebar-btn-bg: #a8723f;
+  --sidebar-btn-color: #f7e7c4;
+  --site-title-color: #fff4d6;
+  --site-subtitle-color: #f3e3bf;
+  --avatar-border-color: #ffd86b;
+
+  --topbar-bg: rgb(246 237 214 / 88%);
+  --topbar-text-color: #5a3d24;
+  --search-border-color: #dcc79f;
+  --search-icon-color: #a88a64;
+  --input-focus-border-color: #8fb35a;
+
+  --post-list-text-color: #6b5a45;
+  --btn-patinator-text-color: #5a3d24;
+
+  --toc-highlight: #3d7a26;
+  --btn-share-color: #8a6a48;
+  --btn-share-hover-color: #3d7a26;
+  --card-bg: #fdf7e7;
+  --card-hover-bg: #f3e6c6;
+  --card-shadow: 4px 4px 0 rgb(122 78 40 / 22%);
+  --tb-odd-bg: #f9f0da;
+  --tb-border-color: #dcc79f;
+  --dash-color: #c9b48c;
+
+  --prompt-tip-bg: rgb(143 179 90 / 22%);
+  --prompt-tip-icon-color: #4f8a2e;
+  --prompt-info-bg: rgb(120 170 200 / 18%);
+  --prompt-info-icon-color: #3f7ea6;
+  --prompt-warning-bg: rgb(255 216 107 / 30%);
+  --prompt-warning-icon-color: #c98a12;
+  --prompt-danger-bg: rgb(214 106 80 / 18%);
+  --prompt-danger-icon-color: #b54a30;
+
+  --tag-border: #c9b48c;
+  --tag-hover: #efe2c2;
+  --search-tag-bg: #fbf4e2;
+  --categories-border: rgb(122 78 40 / 20%);
+  --timeline-color: rgb(122 78 40 / 15%);
+  --timeline-node-bg: #b98a56;
+
+  --highlight-bg-color: #fbf4e2;
+  --inline-code-bg: rgb(122 78 40 / 9%);
+  --language-border-color: #e3d2ad;
+
+  --frame-color: #b98a56;
+  --grass-1: #6fa83a;
+  --grass-2: #4f8a2e;
+
+  .highlight,
+  .highlight .w {
+    background-color: #fbf4e2;
+  }
+}
+
+/* ---------- Palette: farmhouse evening ---------- */
+@mixin cozy-dark {
+  --main-bg: #1d2030; /* night sky */
+  --mask-bg: #0e0f18;
+  --main-border-color: #343850;
+
+  --text-color: #ece0c6;
+  --text-muted-color: #a99d86;
+  --heading-color: #ffd98a; /* lamplight */
+  --label-color: #c9bb9c;
+  --blockquote-border-color: #7aa64e;
+  --blockquote-text-color: #b8ab92;
+  --link-color: #a6d87e;
+  --link-underline-color: #4b6436;
+  --button-bg: #282c40;
+  --btn-border-color: #4a4058;
+  --btn-backtotop-color: #ffd98a;
+  --btn-backtotop-border-color: #5e4128;
+  --checkbox-checked-color: #a6d87e;
+  --img-bg: #262a3c;
+
+  --sidebar-bg: #3e2817; /* dark wood */
+  --sidebar-border-color: #26170b;
+  --sidebar-muted-color: #d9c7a3;
+  --sidebar-active-color: #ffd98a;
+  --sidebar-hover-bg: rgb(255 217 138 / 10%);
+  --sidebar-btn-bg: #553821;
+  --sidebar-btn-color: #e8d6b0;
+  --site-title-color: #ffe7b0;
+  --site-subtitle-color: #d9c7a3;
+  --avatar-border-color: #e0a84a;
+
+  --topbar-bg: rgb(29 32 48 / 88%);
+  --topbar-text-color: #d9c7a3;
+  --search-border-color: #3a3f58;
+  --search-icon-color: #8b8196;
+  --input-focus-border-color: #7aa64e;
+
+  --post-list-text-color: #b8ab92;
+  --btn-patinator-text-color: #d9c7a3;
+
+  --toc-highlight: #ffd98a;
+  --btn-share-color: #a99d86;
+  --btn-share-hover-color: #a6d87e;
+  --card-bg: #262a3e;
+  --card-hover-bg: #30354c;
+  --card-shadow: 4px 4px 0 rgb(0 0 0 / 35%);
+  --tb-odd-bg: #23273a;
+  --tb-border-color: #3a3f58;
+  --dash-color: #4a4f68;
+
+  --prompt-tip-bg: rgb(122 166 78 / 16%);
+  --prompt-tip-icon-color: #a6d87e;
+  --prompt-info-bg: rgb(110 160 200 / 14%);
+  --prompt-info-icon-color: #8ec3e6;
+  --prompt-warning-bg: rgb(255 217 138 / 14%);
+  --prompt-warning-icon-color: #ffd98a;
+  --prompt-danger-bg: rgb(214 106 80 / 16%);
+  --prompt-danger-icon-color: #ef8a6a;
+
+  --tag-border: #4a4058;
+  --tag-hover: #30354c;
+  --search-tag-bg: #282c40;
+  --categories-border: rgb(255 217 138 / 12%);
+  --timeline-color: rgb(255 217 138 / 12%);
+  --timeline-node-bg: #8a6a48;
+
+  --frame-color: #6b4a2e;
+  --grass-1: #3f6b2a;
+  --grass-2: #2e5220;
+}
+
+/* Same selector logic Chirpy uses, but with :root for higher specificity
+   so these values win over the theme defaults. */
+:root[data-mode='light'] {
+  @include cozy-light;
+}
+
+:root[data-mode='dark'] {
+  @include cozy-dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode]) {
+    @include cozy-light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    @include cozy-dark;
+  }
+}
+
+/* ---------- Typography ---------- */
+/* Body font, plus the spots where Chirpy hard-codes Lato/Oswald */
+body,
+h5,
+h6,
+.post-tag,
+#tags .tag,
+#archives,
+.card-title,
+#breadcrumb,
+#topbar-title,
+footer {
+  font-family: $body-font;
+}
+
+h1,
+h2,
+h3,
+h4,
+.panel-heading {
+  font-family: $pixel-font;
+  letter-spacing: 0.02em;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+::selection {
+  background: rgb(255 216 107 / 55%);
+  color: #3b2a1e;
+}
+
+/* ---------- Sidebar: solid wood with a strip of grass ---------- */
+#sidebar {
+  background-color: var(--sidebar-bg);
+  border-right: 4px solid var(--sidebar-border-color);
+
+  /* Grass along the bottom edge */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--grass-1) 0 6px,
+        var(--grass-2) 6px 12px
+      )
+      bottom / 100% 8px no-repeat,
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 3px,
+        var(--grass-1) 3px 6px,
+        transparent 6px 12px
+      )
+      top / 100% 6px no-repeat;
+  }
+
+  .sidebar-bottom {
+    padding-bottom: 14px;
+  }
+
+  #avatar {
+    box-shadow:
+      0 0 0 4px var(--avatar-border-color),
+      0 0 0 8px var(--sidebar-border-color);
+  }
+
+  .site-title {
+    font-family: $name-font;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 30%);
+  }
+
+  .nav-item.active .nav-link,
+  .nav-link:hover {
+    border-radius: 6px;
+  }
+}
+
+/* ---------- Content: parchment cards and wooden frames ---------- */
+.content img,
+.post-preview img,
+.card img {
+  border: 4px solid var(--frame-color);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 18%);
+}
+
+.card,
+.post-preview {
+  border: 2px solid var(--btn-border-color);
+  border-radius: 8px;
+}
+
+blockquote {
+  border-left-width: 5px !important;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Dashed "fence" divider */
+.content hr {
+  border: 0;
+  border-top: 3px dashed var(--dash-color);
+  opacity: 1;
+  margin: 2rem 0;
+}
+
+.post-tag,
+.btn-outline-primary {
+  border-radius: 6px;
+}
+
+#back-to-top {
+  border: 2px solid var(--btn-backtotop-border-color);
+  border-radius: 6px;
+}
+
+/* Hide date/metadata on post pages used as project subpages */
+.post-meta {
+  display: none;
+}
