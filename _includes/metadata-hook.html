@@ -1,3 +1,17 @@
 <!-- Cozy farmhouse theme fonts:
      Nunito = body text, Pixelify Sans = headings, Fredoka = site title (name) -->
+<!-- Open in light mode by default while keeping Chirpy's light/dark toggle.
+     Runs once per browser session: if the visitor hasn't picked a mode yet and
+     their system is dark, start them on light. Their later choices are kept. -->
+<script>
+  (function () {
+    var flag = 'default-light-applied';
+    if (sessionStorage.getItem('mode') || sessionStorage.getItem(flag)) return;
+    sessionStorage.setItem(flag, '1');
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-mode', 'light');
+      sessionStorage.setItem('mode', 'light');
+    }
+  })();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Pixelify+Sans:wght@500;600&display=swap">

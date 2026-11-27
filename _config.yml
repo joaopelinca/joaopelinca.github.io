@@ -32,10 +32,6 @@ url: "https://joaopelinca.github.io" # the base hostname & protocol for your sit
 avatar: /assets/img/profile_picture.jpg
 social_preview_image: /assets/img/profile_picture.jpg
 
-# Always show the light (sunny farm day) look, regardless of the visitor's
-# system setting. Setting this also hides Chirpy's light/dark toggle.
-theme_mode: light
-
 github:
   username: joaopelinca
 
