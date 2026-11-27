@@ -18,7 +18,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Joao V. Pelinca
+title: João Victor Pelinca
 tagline: ""
 lang: en
 timezone: America/Edmonton
@@ -36,7 +36,7 @@ github:
   username: joaopelinca
 
 social:
-  name: Joao V. Pelinca
+  name: João Victor Pelinca
   email: jvpelinca@gmail.com
   links:
     - https://github.com/joaopelinca
