@@ -38,8 +38,8 @@ hr { display: none; }
 /* Header */
 .band { background: var(--band); color: var(--on-band); }
 .site-header { padding: 20px var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; }
-.brand { display: flex; flex-direction: column; gap: 2px; padding-block: 4px; }
-.brand-name { font-size: 20px; line-height: 1.3; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; }
+.brand { display: flex; flex-direction: column; padding-bottom: 8px; }
+.brand-name { padding-top: 8px; font-size: 20px; line-height: 1.3; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; }
 .ipa { font: 500 15px/1.4 'Noto Sans', sans-serif; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 16px; font-weight: 700; }
 .site-nav a, .site-footer a { padding-block: 10px; text-decoration: none; }
@@ -98,7 +98,9 @@ hr { display: none; }
 .row h2 a:hover { text-decoration: underline wavy 2px; text-underline-offset: 7px; }
 .more { display: inline-block; padding-block: 6px; font-weight: 700; text-decoration: underline wavy 2px; text-underline-offset: 7px; }
 .more:hover { text-decoration-style: solid; }
-.row ul { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 700; }
+.row ul { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 700; }
+.row ul a { display: block; padding-block: 8px; }
+.row ul:first-child { margin-top: -3px; }
 .portrait { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 24px; }
 
 /* Project write-ups */
