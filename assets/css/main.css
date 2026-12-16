@@ -10,6 +10,7 @@
   --line: #14231a33;
   --gutter: clamp(20px, 4.5vw, 64px);
 }
+[data-theme='dark'] { --ground: #101b15; --text: #e9efe2; --line: #e9efe240; color-scheme: dark; }
 
 .color-sky { --band: var(--sky); --on-band: var(--ink); }
 .color-gold { --band: var(--gold); --on-band: var(--ink); }
@@ -41,6 +42,7 @@ hr { display: none; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 16px; font-weight: 700; }
 .site-nav a, .site-footer a { padding-block: 10px; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current], .site-footer a:hover, .tile:hover h3 { text-decoration: underline wavy 2px; text-underline-offset: 7px; }
+.theme-toggle { width: 44px; height: 44px; margin-inline: -12px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
 
 /* Wave edge shared by every page */
 .wave { position: absolute; left: 0; top: -1px; width: 200%; height: clamp(24px, 4vw, 52px); fill: var(--band); }

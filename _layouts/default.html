@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Light by default; remember the visitor's choice if they switch.
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
 {% seo %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +25,7 @@
 {%- for tab in site.tabs -%}{%- unless tab.nav == false %}
 <a href="{{ tab.url | relative_url }}"{% if page.url == tab.url or page.nav_parent == tab.title or layout.nav_parent == tab.title %} aria-current="page"{% endif %}>{{ tab.title | escape }}</a>
 {%- endunless -%}{%- endfor %}
+<button class="theme-toggle" type="button" aria-label="Switch between light and dark"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
 </nav>
 </header>
 {{ content }}
@@ -31,5 +36,12 @@
 <a href="https://github.com/{{ site.github.username }}">GitHub</a>
 </nav>
 </footer>
+<script>
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    var root = document.documentElement, dark = root.dataset.theme !== 'dark';
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+</script>
 </body>
 </html>
