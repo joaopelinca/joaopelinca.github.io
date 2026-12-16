@@ -1,0 +1,15 @@
+---
+layout: default
+color: crimson
+nav_parent: Projects & Skills
+---
+<h1 class="page-title">{{ page.title | escape }}</h1>
+</div>
+<div class="edge">{% include wave.html %}</div>
+<main id="content" class="post">
+<ul class="post-list">
+{%- for post in page.posts %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><p>{{ post.description }}</p></li>
+{%- endfor %}
+</ul>
+</main>
