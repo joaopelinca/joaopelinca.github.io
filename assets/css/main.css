@@ -104,3 +104,15 @@ hr { display: none; }
 /* Footer */
 .site-footer { padding: 28px var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 16px; font-weight: 700; }
 .site-footer nav { display: flex; gap: 28px; }
+
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .wave { animation: drift 18s linear infinite; }
+  .tilde { animation: sway 1.5s cubic-bezier(.4, 0, .3, 1) 3 alternate-reverse; }
+  @supports (animation-timeline: view()) {
+    .frame img { animation: push linear both; animation-timeline: view(); animation-range: entry 0% exit 60%; }
+  }
+}
+@keyframes drift { to { transform: translateX(-25%); } }
+@keyframes sway { from { transform: translateX(-14%) rotate(-9deg); } to { transform: none; } }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.12); } }
