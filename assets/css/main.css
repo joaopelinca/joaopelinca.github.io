@@ -5,6 +5,7 @@
   --gold: #edb72b;
   --crimson: #9c2b45;
   --forest: #1e3b29;
+  --river: #2c5573;
   --ground: #f7f9f4;
   --text: var(--ink);
   --line: #14231a33;
@@ -16,6 +17,7 @@
 .color-gold { --band: var(--gold); --on-band: var(--ink); }
 .color-crimson { --band: var(--crimson); --on-band: #fff3c4; }
 .color-forest { --band: var(--forest); --on-band: #f2f5df; }
+.color-river { --band: var(--river); --on-band: #eef5f9; }
 
 * { box-sizing: border-box; }
 body {
@@ -50,40 +52,88 @@ hr { display: none; }
 .wave { position: absolute; left: 0; top: -1px; width: 200%; height: clamp(24px, 4vw, 52px); fill: var(--band); }
 .edge { position: relative; overflow: hidden; height: clamp(24px, 4vw, 52px); }
 
-/* Home */
-.hero { padding: clamp(24px, 3.4vw, 48px) var(--gutter) clamp(20px, 2.4vw, 34px); }
-.hello { margin: 0; font-size: clamp(20px, 2vw, 26px); font-weight: 500; line-height: 1.2; }
-.hero h1 { font-size: clamp(50px, 12.6vw, 200px); line-height: 1; letter-spacing: -0.035em; word-spacing: 0; white-space: nowrap; }
+/* Home
+   Small screens: name, intro, the four sections, then the painting.
+   Wide screens: one poster-like screen. The four sections keep a fixed, compact
+   height along the bottom; the painting takes whatever room is left, uncropped,
+   so the sections are always visible without scrolling. */
+.home {
+  --cap: 48px; /* room kept under the painting for its caption (up to 2 lines) */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "hero" "title" "tiles" "art";
+}
+.hero { grid-area: hero; padding: 12px var(--gutter) 28px; display: flex; flex-direction: column; gap: 14px; }
+.hello { margin: 0 0 -6px; font-size: clamp(20px, 2vw, 24px); font-weight: 500; line-height: 1.2; }
+.hero h1 { font-size: clamp(46px, 13vw, 72px); line-height: 0.95; letter-spacing: -0.035em; word-spacing: 0; }
 .say { position: relative; display: inline-block; text-decoration: none; }
 .say .a { position: relative; display: inline-block; }
 .tilde { position: absolute; left: 4%; top: 0.135em; width: 86%; overflow: visible; fill: none; stroke: var(--crimson); stroke-width: 17; stroke-linecap: round; }
 .tip {
   position: absolute; left: 66%; bottom: 100%; z-index: 2; white-space: nowrap; padding: 10px 18px; border-radius: 999px;
   background: var(--crimson); color: #fff3c4; font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: 0;
-  opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; pointer-events: none;
+  visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; pointer-events: none;
 }
-.say:focus-visible .tip { opacity: 1; transform: none; }
-@media (hover: hover) { .say:hover .tip { opacity: 1; transform: none; } }
+.say:focus-visible .tip { visibility: visible; opacity: 1; transform: none; }
+@media (hover: hover) { .say:hover .tip { visibility: visible; opacity: 1; transform: none; } }
 @media (max-width: 619px) { .tip { display: none; } }
-.lede { max-width: 66ch; margin-top: 20px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; }
-.lede p { margin: 0 0 12px; }
+.lede { max-width: 34em; font-size: 17px; line-height: 1.5; }
+.lede p { margin: 0 0 8px; }
+.lede p:last-child { margin: 0; }
+
+.tiles-title { grid-area: title; padding: 0 var(--gutter) 14px; font-size: clamp(20px, 2vw, 24px); }
+/* Four rounded cards: two pairs or one full row. Never 3 + 1.
+   Each card spans two shared rows (title, blurb), so every title sits on the
+   same line and every blurb starts at the same height. */
+.tiles { grid-area: tiles; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 var(--gutter); }
+.tile {
+  background: var(--band); color: var(--on-band); padding: 18px 12px 20px; border-radius: 16px; text-decoration: none; text-align: center;
+  display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 6px;
+}
+.tile h3 { align-self: end; font-size: clamp(19px, 2vw, 28px); }
+.tile p { margin: 0; max-width: 24ch; justify-self: center; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.4; }
+
+.art { grid-area: art; padding: 32px var(--gutter) 0; }
 .painting { margin: 0; }
-.frame { position: relative; overflow: hidden; aspect-ratio: 16 / 8.4; min-height: 260px; max-height: 820px; width: 100%; }
-.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; transform-origin: 24% 30%; }
-.painting figcaption { padding: 16px var(--gutter); font-size: 16px; }
-.tiles-title { padding: clamp(16px, 2.4vw, 32px) var(--gutter) 24px; font-size: clamp(26px, 2.8vw, 36px); }
-/* Four tiles: one full row, two pairs, or a single stack. Never 3 + 1. */
-.tiles { display: grid; grid-template-columns: 1fr; }
-.tile { background: var(--band); color: var(--on-band); padding: 28px var(--gutter) 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; text-decoration: none; }
-.tile h3 { font-size: clamp(26px, 2.5vw, 34px); }
-.tile p { margin: 0; font-size: 17px; line-height: 1.45; }
-@media (min-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } .tile { min-height: 190px; } }
-@media (min-width: 1100px) { .tiles { grid-template-columns: repeat(4, 1fr); } .tile { padding-inline: clamp(20px, 2.2vw, 32px); } .tile:first-child { padding-left: var(--gutter); } }
+.canvas { overflow: hidden; aspect-ratio: 1600 / 1095; border-radius: 16px; }
+.canvas img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.painting figcaption { padding: 8px 0 28px; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; }
+
+@media (min-width: 620px) {
+  .tiles { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tile { padding-inline: clamp(12px, 1.6vw, 24px); }
+}
+
+/* Wide, tall-enough screens: everything on the first screen. */
+@media (min-width: 1000px) and (min-height: 560px) {
+  .band:has(.home) { height: 100svh; display: flex; flex-direction: column; }
+  .home {
+    flex: 1; min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "hero art" "title art" "tiles tiles";
+  }
+  .hero { container-type: inline-size; align-self: center; padding: 0 clamp(24px, 3vw, 56px) 16px var(--gutter); }
+  /* Name size follows both the column width and the screen height */
+  .hero h1 { font-size: min(15.5cqi, 11svh); line-height: 1; white-space: nowrap; }
+  .lede { font-size: clamp(16px, 1.25vw, 18px); }
+  /* The painting and its caption fill the cell as far as they can, uncropped */
+  .art { container-type: size; display: flex; justify-content: flex-end; align-items: flex-end; padding: 8px var(--gutter) 0 0; }
+  .painting { width: min(100cqw, (100cqh - var(--cap)) * 1.461); }
+  .canvas { border-radius: 20px; }
+  /* The section heading and the caption share one band of height --cap */
+  .tiles-title, .painting figcaption { height: var(--cap); display: flex; align-items: center; padding-block: 0; }
+  .tiles-title { white-space: nowrap; }
+  /* Caption sits just under the painting rather than mid-band */
+  .painting figcaption { align-items: flex-start; justify-content: center; padding-top: 8px; font-size: clamp(13px, 1vw, 15px); line-height: 1.35; }
+  .tiles { padding-bottom: clamp(16px, 3svh, 28px); }
+  .tile { padding-block: clamp(14px, 2.2svh, 24px); }
+}
 
 /* Inner pages */
 .page-title { padding: clamp(36px, 6vw, 84px) var(--gutter) clamp(16px, 2vw, 28px); font-size: clamp(46px, 8.4vw, 116px); line-height: 1; letter-spacing: -0.045em; }
 .post-title { font-size: clamp(38px, 6.4vw, 88px); }
-.post-title span { display: block; margin-top: 16px; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+.post-title span { display: block; margin-top: 16px; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; word-spacing: normal; }
 .rows { padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 104px); display: flex; flex-direction: column; gap: clamp(44px, 5.4vw, 76px); }
 .rows p, .rows ul { margin: 0; }
 .intro { max-width: 60ch; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; font-weight: 500; }
@@ -127,14 +177,13 @@ hr { display: none; }
 
 /* Motion */
 @media (prefers-reduced-motion: no-preference) {
+  /* Homepage cards lift toward the visitor on hover or keyboard focus */
+  .tile { transition: transform .25s cubic-bezier(.2, .8, .3, 1.2), box-shadow .25s ease; }
+  .tile:hover, .tile:focus-visible { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 28px -10px #14231a73; }
   .wave { animation: drift 18s linear infinite; }
   .tilde { animation: sway 1.5s cubic-bezier(.4, 0, .3, 1) 3 alternate-reverse; }
   .say:hover .tilde { animation: wiggle .5s ease-in-out infinite alternate; }
-  @supports (animation-timeline: view()) {
-    .frame img { animation: push linear both; animation-timeline: view(); animation-range: entry 0% exit 60%; }
-  }
 }
 @keyframes drift { to { transform: translateX(-25%); } }
 @keyframes sway { from { transform: translateX(-14%) rotate(-9deg); } to { transform: none; } }
 @keyframes wiggle { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
-@keyframes push { from { transform: scale(1); } to { transform: scale(1.12); } }

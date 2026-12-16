@@ -1,24 +1,23 @@
 ---
 layout: default
 ---
+<main id="content" class="home">
 <div class="hero">
 <p class="hello">{{ page.title }} I’m</p>
 <h1><a class="say" href="{{ site.pronunciation.video }}" target="_blank" rel="noopener" aria-label="João (watch how to pronounce it on YouTube)">Jo<span class="a">a<svg class="tilde" aria-hidden="true" viewBox="0 0 100 40"><path d="M8 28C22 4 38 6 50 18S78 34 92 10"/></svg></span>o<span class="tip" aria-hidden="true">{{ site.pronunciation.tip }}</span></a> Victor</h1>
 <div class="lede">{{ content }}</div>
 </div>
-</div>
-<main id="content">
+<div class="art">
 <figure class="painting">
-<div class="frame">
-<img src="{{ page.painting.src | relative_url }}" alt="{{ page.painting.alt }}" width="1600" height="1095">
-{% include wave.html %}
-</div>
+<div class="canvas"><img src="{{ page.painting.src | relative_url }}" alt="{{ page.painting.alt }}" width="1600" height="1095" fetchpriority="high"></div>
 <figcaption>{{ page.painting.caption }}</figcaption>
 </figure>
+</div>
 <h2 class="tiles-title">{{ page.tiles_title }}</h2>
-<div class="tiles">
+<nav class="tiles" aria-label="Sections">
 {%- for tab in site.tabs -%}{%- unless tab.nav == false %}
 <a class="tile color-{{ tab.color }}" href="{{ tab.url | relative_url }}"><h3>{{ tab.title | escape }}</h3><p>{{ tab.blurb }}</p></a>
 {%- endunless -%}{%- endfor %}
-</div>
+</nav>
 </main>
+</div>

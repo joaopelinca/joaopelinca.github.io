@@ -107,7 +107,7 @@ _posts/            # Optional: blog-style project writeups
 ## Design Guidelines
 
 - Look: solid colors from Thomas Cole's "The Voyage of Life: Youth", heavy Schibsted Grotesk headings, wave edges, slim top nav
-- Each page picks its color in front matter: `color: sky | gold | crimson | forest`
+- Each page picks its color in front matter: `color: sky | gold | crimson | forest | river`
 - Name pronunciation and video link: `_config.yml` under `pronunciation`
 - Profile photo should be a real, professional-looking headshot (replace the empty circle)
 - Mobile-first: test every page at 375px wide before committing
