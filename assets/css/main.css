@@ -58,7 +58,7 @@ hr { display: none; }
    height along the bottom; the painting takes whatever room is left, uncropped,
    so the sections are always visible without scrolling. */
 .home {
-  --cap: 60px; /* room kept under the painting for its caption (up to 2 lines) */
+  --cap: 48px; /* room kept under the painting for its caption (up to 2 lines) */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "hero" "title" "tiles" "art";
@@ -97,7 +97,7 @@ hr { display: none; }
 .painting { margin: 0; }
 .canvas { overflow: hidden; aspect-ratio: 1600 / 1095; border-radius: 16px; }
 .canvas img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.painting figcaption { padding: 12px 0 28px; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; }
+.painting figcaption { padding: 8px 0 28px; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; }
 
 @media (min-width: 620px) {
   .tiles { grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -109,7 +109,7 @@ hr { display: none; }
   .band:has(.home) { height: 100svh; display: flex; flex-direction: column; }
   .home {
     flex: 1; min-height: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     grid-template-rows: minmax(0, 1fr) auto auto;
     grid-template-areas: "hero art" "title art" "tiles tiles";
   }
@@ -124,7 +124,8 @@ hr { display: none; }
   /* The section heading and the caption share one band of height --cap */
   .tiles-title, .painting figcaption { height: var(--cap); display: flex; align-items: center; padding-block: 0; }
   .tiles-title { white-space: nowrap; }
-  .painting figcaption { justify-content: center; font-size: clamp(13px, 1vw, 15px); }
+  /* Caption sits just under the painting rather than mid-band */
+  .painting figcaption { align-items: flex-start; justify-content: center; padding-top: 8px; font-size: clamp(13px, 1vw, 15px); line-height: 1.35; }
   .tiles { padding-bottom: clamp(16px, 3svh, 28px); }
   .tile { padding-block: clamp(14px, 2.2svh, 24px); }
 }
