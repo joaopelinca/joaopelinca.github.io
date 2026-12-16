@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<h1 class="page-title">{{ page.title | escape }}</h1>
+</div>
+<div class="edge">{% include wave.html %}</div>
+<main id="content" class="rows">
+{% include sections.html content=content image=page.portrait %}
+</main>
