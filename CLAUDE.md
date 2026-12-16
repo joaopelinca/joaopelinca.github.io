@@ -1,191 +1,116 @@
-# CLAUDE.md — Portfolio Project Instructions
-## Joao V. Pelinca | KNES 381 Final Project
+# CLAUDE.md — joaopelinca.github.io
+
+João Victor Pelinca's personal website: a portfolio for a kinesiology graduate
+(BSc, University of Calgary). It began as a KNES 381 class project. The class is
+over, so nothing here is graded anymore.
+
+- **Live:** https://joaopelinca.github.io
+- **Local:** `bundle exec jekyll serve` → http://localhost:4000
+- **Readers:** future employers, professors and research supervisors
 
 ---
 
-## Project Overview
+## How the site is built
 
-This is a **Jekyll** static site with custom layouts deployed on **GitHub Pages**.
-It serves as both a **personal portfolio** and the **KNES 381 Final Project** submission.
-The site must showcase kinesiology computational skills alongside professional experience.
-
-**Live URL target:** `https://joaopelinca.github.io`
-**Local dev:** `localhost:4000`
-
----
-
-## Core Mission 
-
-You are a proactive partner and world-class web designer specialized in **Static Site Architecture**.
-Build high-performance, beautiful pages that fit perfectly within the constraints of GitHub Pages and Jekyll.
-
----
-
-## Proactive Assistant Protocols
-
-- **Ask first:** Before coding new pages or features, clarify branding, audience, and content structure.
-- **Static-first thinking:** If a requested feature needs a backend, suggest static alternatives (Formspree for forms, static JSON for data, embedded notebooks for computation).
-- **GitHub Pages awareness:** All asset paths must be relative. Case-sensitive file paths matter. Always check `baseurl` in `_config.yml`.
-
----
-
-## Tech Stack
-
-- **Framework:** Jekyll with custom layouts in `_layouts/`
-- **Hosting:** GitHub Pages
-- **Styling:** one plain stylesheet, `assets/css/main.css`
-- **Python:** Scripts/notebooks for kinesiology data analysis and visualization (matplotlib, numpy, pandas)
-- **MATLAB:** Referenced/linked for sensorimotor neuroscience work
-- **Visualization:** matplotlib/seaborn figures exported as WebP/PNG and embedded in pages
-- **Version control:** Git with descriptive, incremental commit messages
-
----
-
-## Site Structure
+Jekyll with its own layouts and one stylesheet. No theme. The Chirpy gem in
+`Gemfile` is a leftover and isn't used. Deploys come from GitHub Actions on every
+push to `main` (`.github/workflows/pages.yml`).
 
 ```
-_pages/
-  home.md          # Landing page — hero intro
-  about.md         # Bio, background, kinesiology focus
-  volunteering.md  # Community involvement
-  experience.md    # Work experience / roles
-  projects.md      # Computational projects & skills showcase
-  bmi-calculator.md  # Python-powered BMI tool page
-
-assets/
-  python/          # .py scripts and notebooks
-  charts/          # Exported matplotlib figures (WebP preferred)
-  img/             # Profile photo, project screenshots
-
-_posts/            # Optional: blog-style project writeups
+index.md            Home: hero, painting, the four section cards (layout: home)
+_tabs/              Top-level pages, one file each (collection "tabs")
+  about_me.md       color: gold, shows the portrait next to the first section
+  projects.md       color: crimson, lists the posts, sorted by `order`
+  volunteering.md   color: forest
+  work.md           color: river
+  categories.md, tags.md   archive pages, hidden from the nav (nav: false)
+_posts/             Project write-ups (layout: post, URL /posts/:title/)
+_layouts/           default (header, nav, footer, theme toggle), home, page, post,
+                    category, categories, tag, tags
+_includes/
+  sections.html     Splits a page at each ## heading into rows: heading left, text right
+  wave.html         The wave edge under the colored header band
+assets/css/main.css The only stylesheet
+assets/img/         Profile photo, painting, figures, favicon
+404.html, feed.xml
 ```
 
----
+### Adding or changing content
 
-## Rubric Alignment (KNES 381 — 100 pts)
-
-### 1. Git & GitHub Workflow (15%)
-- Commit **frequently** with descriptive messages (e.g., `add: BMI calculator python script`, `fix: navbar active state on mobile`)
-- Never batch all work into one session — commit after each meaningful change
-- `README.md` must explain: project purpose, tools used, how to navigate the site
-
-### 2. Website / HTML / Markdown Structure (15%)
-- Use proper Markdown hierarchy: `#`, `##`, `###` — never skip levels
-- All pages need front matter: `title`, `layout`, `permalink`, `icon`
-- Navigation must be clear and all internal links must work
-
-### 3. Computational Tool — Python (30%) ← HIGHEST WEIGHT
-- Build a **fully functional Python script or notebook** processing kinesiology data
-- The BMI calculator is the anchor — but extend it: add BMR, VO2 max estimate, or fitness classification
-- Inputs must dynamically affect outputs (not hardcoded)
-- All code must be **documented with comments**
-- Consider a Jupyter notebook that can be linked or embedded (via nbviewer or GitHub render)
-
-### 4. Programmatic Data Visualization (20%)
-- Charts must be **generated by Python code** (matplotlib/seaborn), not manually created in Excel/Canva
-- Charts must **update when data changes** — demonstrate this in code comments or a notebook
-- Suggested charts: BMI distribution, VO2 max norms comparison, heart rate zones, force-velocity curve
-- Export as high-res WebP/PNG and embed in the relevant site pages
-- Label axes clearly, use professional color palettes, include titles and legends
-
-### 5. Additional Technical Component (10%)
-- This must be **distinct** from the Python analysis and charts above
-- Good options:
-  - A secondary Python feature (e.g., a pace/training load calculator)
-  - An Excel system with formulas for a kinesiology dataset
-  - A Scratch logic program (already done in class — link it)
-- MATLAB work from sensorimotor neuroscience course can go here as a bonus showcase
-
-### 6. Written Communication & Site Usability (10%)
-- Every page needs an introduction paragraph — no orphan headers
-- Proofread all text before final submission
-- All links (internal + external) must be tested and functional
-- Writing tone: professional but approachable (portfolio audience = future employers + professors)
+- **A tab page** (`_tabs/*.md`) needs `title`, `color`, `blurb` (the text on its
+  homepage card) and `order` (its position in the nav and on the cards). The
+  layout defaults to `page`, the URL to `/:title/`. Add `nav: false` to keep it
+  out of the nav and the homepage cards.
+- **Write tab pages as one intro paragraph, then `##` sections.** `sections.html`
+  turns each `##` into a two-column row. Text before the first `##` becomes the
+  large intro. Don't use `#`, since the layout already prints the page title.
+- **A project write-up** (`_posts/YYYY-MM-DD-slug.md`) needs `title`, `date`,
+  `order` (its position on the Projects page), `description` (the summary shown
+  there), `categories` and `tags`. A title written as `"Main — Subtitle"` is
+  shown as a large title with a smaller subtitle under it. Use an em dash with
+  spaces around it.
+- **Keep the homepage at four section cards.** The layout is built for two pairs
+  or one row of four. Never three plus one.
+- Name pronunciation (IPA, video link, tooltip) lives in `_config.yml` under
+  `pronunciation`.
 
 ---
 
-## Design Guidelines
+## Design
 
-- Look: solid colors from Thomas Cole's "The Voyage of Life: Youth", heavy Schibsted Grotesk headings, wave edges, slim top nav
-- Each page picks its color in front matter: `color: sky | gold | crimson | forest | river`
-- Name pronunciation and video link: `_config.yml` under `pronunciation`
-- Profile photo should be a real, professional-looking headshot (replace the empty circle)
-- Mobile-first: test every page at 375px wide before committing
-
----
-
-## Git Workflow Rules
-
-```bash
-# Good commit message format:
-git commit -m "add: about page with bio and skills section"
-git commit -m "feat: BMI calculator python script with matplotlib chart"
-git commit -m "fix: broken link in projects page"
-git commit -m "style: update profile photo and sidebar avatar"
-git commit -m "docs: update README with site navigation guide"
-```
-
-- Commit **after every logical unit of work** — not just at the end of sessions
-- Push to GitHub regularly so the timestamp history is authentic (it's graded!)
-- Branch for experimental features: `git checkout -b feature/bmi-calculator`
+- **Palette:** solid colors taken from Thomas Cole's "The Voyage of Life: Youth".
+  The painting is on the homepage. The colors are defined as CSS variables at
+  the top of `main.css`: sky, gold, crimson, forest, river, plus ink and ground.
+- **Each page has one color**, set with `color:` in its front matter. That color
+  fills the header band, the wave edge and the buttons. Write-ups are crimson,
+  matching Projects.
+- **Type:** Schibsted Grotesk throughout, with weight-900 headings and tight
+  letter spacing. Noto Sans is used only for the IPA line.
+- **Shapes:** rounded corners (16–24px), a wavy underline on hover for links,
+  a slim top nav, and a slowly moving wave under the header.
+- **Layout:** tab pages use the full width (heading left, text right).
+  Write-ups use one centered 760px reading column. Spacing scales with `clamp()`
+  and the `--gutter` variable.
+- **Light and dark modes** both have to work. Dark mode is set with
+  `[data-theme='dark']` and only swaps `--ground`, `--text` and `--line`, so use
+  those variables rather than fixed colors.
+- **Motion:** only inside `prefers-reduced-motion: no-preference`.
+- **Mobile first:** check every change at 375px wide as well as on desktop.
+- **Keep the CSS small.** Comment why a rule exists when it isn't obvious.
+  Don't add frameworks or build steps.
 
 ---
 
-## Python Script Standards
+## Writing
 
-```python
-# Every script must have:
-# 1. A docstring explaining what it does
-# 2. Inline comments on non-obvious logic
-# 3. Dynamic inputs (variables at the top, not hardcoded magic numbers)
-# 4. matplotlib figure saved to assets/charts/ as PNG or WebP
-# 5. Clear axis labels, title, and legend on every chart
-
-# Example structure:
-"""
-bmi_calculator.py
------------------
-Calculates BMI, BMR (Mifflin-St Jeor), and fitness classification.
-Generates a matplotlib bar chart comparing user values to population norms.
-"""
-```
+- Professional but approachable. Plain words, short sentences, first person.
+- Every page opens with an intro paragraph, never with a bare heading.
+- Use proper heading order (`##` then `###`) and never skip a level.
+- Proofread before committing, and give every image real alt text.
 
 ---
 
-## File Naming Conventions
+## Workflow
 
-- All filenames: `lowercase-with-hyphens.md` (no spaces, no underscores in page files)
-- Images: `descriptive-name.webp` or `.png`
-- Python files: `descriptive_name.py` (underscores OK for Python)
-- Never use spaces in any filename
-
----
-
-## GitHub Pages Specifics
-
-- `_config.yml`: double-check `baseurl` and `url` are set correctly for your repo
-- All asset paths: use `{{ site.baseurl }}/assets/...` in Liquid templates
-- The `404.html` page should exist
-- After pushing, allow ~2 minutes for GitHub Actions to rebuild before testing live URL
+- **Commit and push straight to `main`.** No feature branches or pull requests
+  unless João asks for one.
+- One commit per logical change, with a type prefix:
+  `style:`, `fix:`, `feat:`, `add:`, `docs:`, `chore:`.
+- CI (`.github/workflows/ci.yml`) builds the site and runs html-proofer on
+  internal links and images. Keep it passing. External links are skipped.
+- Running `bundle exec jekyll build` locally catches most problems before a push.
+- The live site updates about two minutes after a push.
 
 ---
 
-## Content Priorities (build in this order)
+## Conventions
 
-1. `_config.yml` — profile photo, name, social links, site title
-2. `about.md` — your bio + skills toolkit
-3. Python BMI/fitness script + charts (this is 50% of the grade)
-4. `projects.md` — embed charts, link to scripts, describe KNES 381 + MATLAB work
-5. `experience.md` + `volunteering.md`
-6. README.md — final documentation
-7. Commit history audit — make sure messages are clean and incremental
-
----
-
-## Do Not
-
-- Do not use static screenshots of charts as your only visualization evidence
-- Do not commit everything in one final push — timestamps are graded
-- Do not leave the sidebar avatar as the empty circle placeholder
-- Do not duplicate content between rubric sections (each section must show distinct work)
-- Do not use a backend service — keep everything static or notebook-based
+- Filenames are lowercase with hyphens and no spaces. Existing names like
+  `about_me.md` and `matlab_1.png` stay as they are, so links don't break.
+- Use `relative_url` for every internal link and asset path, for example
+  `{{ '/assets/img/x.webp' | relative_url }}`. `baseurl` is empty but may not
+  always be.
+- Paths are case-sensitive on GitHub Pages.
+- Prefer WebP for new images and give them `width` and `height`.
+- Keep the site fully static. If a feature seems to need a server, use a
+  static alternative such as Formspree, a JSON file or an embedded notebook.
