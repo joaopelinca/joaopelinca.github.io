@@ -8,7 +8,7 @@ This is my personal portfolio website built with Jekyll and custom layouts, host
 
 ## Purpose
 
-This site is my living portfolio, where I document the computational skills, projects, and experiences I built during my Kinesiology degree at the University of Calgary. It started as the final project for **KNES 381 (Computer Applications in Kinesiology)** and will continue to grow as I take on new research and opportunities.
+This is my personal portfolio. It shows the computational skills, projects and experience I built during my Kinesiology degree at the University of Calgary. The site began as my final project for **KNES 381 (Computer Applications in Kinesiology)**. That class is finished, and the site keeps growing as I take on new research and opportunities.
 
 ---
 
@@ -72,13 +72,11 @@ _posts/          # Project write-ups
 _tabs/           # Main navigation pages (About, Projects, Volunteering, Work, ...)
 _layouts/        # Page templates
 _includes/       # Shared pieces (wave edge, two-column sections)
-_data/           # Sidebar contact links
-_includes/       # Custom head include (loads custom.css)
 assets/
-  css/           # Custom style overrides
-  img/           # Profile photo and project figures
+  css/main.css   # The site's only stylesheet
+  img/           # Profile photo, painting and project figures
 .github/
   workflows/     # Build, link check and GitHub Pages deployment
-_config.yml      # Site settings (title, URL, avatar, social links)
+_config.yml      # Site settings (title, URL, name pronunciation, social links)
 index.md         # Home page content
 ```

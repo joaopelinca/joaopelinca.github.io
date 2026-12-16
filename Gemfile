@@ -8,15 +8,14 @@ source "https://rubygems.org"
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
 gem "jekyll", "~> 4.4.1"
-# This is the default theme for new Jekyll sites. You may change this to anything you like.
-# No longer used as the theme; it still brings in jekyll-seo-tag and jekyll-sitemap.
-gem 'jekyll-theme-chirpy', '~> 7.4', '>= 7.4.1'
 # If you want to use GitHub Pages, remove the "gem "jekyll"" above and
 # uncomment the line below. To upgrade, run `bundle update github-pages`.
 # gem "github-pages", group: :jekyll_plugins
-# If you have any plugins, put them here!
+# Plugins listed in _config.yml. The site has no theme; it uses its own layouts.
 # (feed.xml in this repo is a hand-written template, so jekyll-feed is not needed.)
 group :jekyll_plugins do
+  gem "jekyll-seo-tag"
+  gem "jekyll-sitemap"
   gem "jekyll-archives"
 end
 
