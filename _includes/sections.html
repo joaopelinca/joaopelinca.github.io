@@ -1,0 +1,24 @@
+{%- comment -%}
+  Splits page content at each h2 so headings sit on the left and their text on
+  the right. Anything before the first h2 becomes the page intro.
+{%- endcomment -%}
+{%- assign parts = include.content | split: '<h2' -%}
+{%- for part in parts -%}
+{%- if forloop.first -%}
+{%- assign intro = part | strip -%}
+{%- if intro != '' -%}<div class="intro">{{ intro }}</div>{%- endif -%}
+{%- else -%}
+{%- assign bits = part | split: '</h2>' -%}
+{%- assign with_image = false -%}
+{%- if forloop.index == 2 and include.image -%}{%- assign with_image = true -%}{%- endif %}
+<section class="row">
+<div class="row-head">
+{%- if with_image -%}<img class="portrait" src="{{ include.image | relative_url }}" alt="Portrait of {{ site.title }}" width="500" height="500">{%- else -%}<h2{{ bits[0] }}</h2>{%- endif -%}
+</div>
+<div class="row-body">
+{% if with_image %}<h2{{ bits[0] }}</h2>{% endif %}
+{{ bits[1] }}
+</div>
+</section>
+{%- endif -%}
+{%- endfor -%}
