@@ -20,7 +20,7 @@ During the Winter 2026 semester, I built a toolkit of computational and developm
 
 ## Web Development
 - **Jekyll** — static site generation and local development server
-- **Chirpy** — Jekyll theme used to build this website
+- **Chirpy** — Jekyll theme used for the first version of this website
 - **HTML** — web page structure and markup
 - **Markdown** — content writing and documentation
 

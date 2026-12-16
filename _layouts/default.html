@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Light by default; remember the visitor's choice if they switch.
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+{% seo %}
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body class="color-{{ page.color | default: layout.color | default: 'sky' }}">
+<a class="skip" href="#content">Skip to content</a>
+<div class="band">
+<header class="site-header">
+<div class="brand">
+<a class="brand-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+<span class="ipa"><span aria-hidden="true">[{{ site.pronunciation.ipa }}]</span></span>
+</div>
+<nav class="site-nav" aria-label="Main">
+{%- for tab in site.tabs -%}{%- unless tab.nav == false %}
+<a href="{{ tab.url | relative_url }}"{% if page.url == tab.url or page.nav_parent == tab.title or layout.nav_parent == tab.title %} aria-current="page"{% endif %}>{{ tab.title | escape }}</a>
+{%- endunless -%}{%- endfor %}
+<button class="theme-toggle" type="button" aria-label="Switch between light and dark"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+</nav>
+</header>
+{{ content }}
+<footer class="site-footer">
+<a href="mailto:{{ site.email }}">{{ site.email }}</a>
+<nav aria-label="Elsewhere">
+<a href="https://www.linkedin.com/in/joaopelinca/">LinkedIn</a>
+<a href="https://github.com/{{ site.github.username }}">GitHub</a>
+</nav>
+</footer>
+<script>
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    var root = document.documentElement, dark = root.dataset.theme !== 'dark';
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+</script>
+</body>
+</html>

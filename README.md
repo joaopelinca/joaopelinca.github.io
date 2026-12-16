@@ -1,6 +1,6 @@
 # joaopelinca.github.io
 
-This is my personal portfolio website built with Jekyll and the Chirpy theme, hosted on GitHub Pages.
+This is my personal portfolio website built with Jekyll and custom layouts, hosted on GitHub Pages.
 
 **Live site:** [joaopelinca.github.io](https://joaopelinca.github.io)
 
@@ -16,7 +16,7 @@ This site is my living portfolio, where I document the computational skills, pro
 
 | Category | Tools |
 |---|---|
-| Site framework | Jekyll + Chirpy theme |
+| Site framework | Jekyll with custom layouts and CSS |
 | Hosting | GitHub Pages |
 | Markup | Markdown, HTML, Liquid |
 | Version control | Git, GitHub |
@@ -70,6 +70,8 @@ bundle exec jekyll serve
 ```
 _posts/          # Project write-ups
 _tabs/           # Main navigation pages (About, Projects, Volunteering, Work, ...)
+_layouts/        # Page templates
+_includes/       # Shared pieces (wave edge, two-column sections)
 _data/           # Sidebar contact links
 _includes/       # Custom head include (loads custom.css)
 assets/

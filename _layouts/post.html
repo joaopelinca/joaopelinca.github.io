@@ -1,0 +1,21 @@
+---
+layout: default
+color: crimson
+nav_parent: Projects & Skills
+---
+{%- assign t = page.title | split: ' — ' -%}
+<h1 class="page-title post-title">{{ t[0] | escape }}{% if t[1] %}<span>{{ t[1] | escape }}</span>{% endif %}</h1>
+</div>
+<div class="edge">{% include wave.html %}</div>
+<main id="content" class="post">
+<article>
+{{ content }}
+</article>
+<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+<ul class="tags">
+{%- for c in page.categories %}<li><a href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c }}</a></li>{% endfor -%}
+{%- assign shown = page.categories | join: ',' | downcase | split: ',' -%}
+{%- for g in page.tags %}{% assign low = g | downcase %}{% if shown contains low %}{% continue %}{% endif %}<li><a href="{{ g | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ g }}</a></li>{% endfor -%}
+</ul>
+<p><a class="button" href="{{ '/projects/' | relative_url }}">All projects</a></p>
+</main>

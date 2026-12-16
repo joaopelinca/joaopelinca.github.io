@@ -29,8 +29,11 @@ description: >-
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://joaopelinca.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
-avatar: /assets/img/profile_picture.jpg
-social_preview_image: /assets/img/profile_picture.jpg
+# How to say the name: shown under it in the header; "João" links to the video
+pronunciation:
+  ipa: "ʒuˈɐ̃w ˈvɪktər ˈpɛliŋkɐ"
+  video: https://www.youtube.com/watch?v=u1M18ITNnCg
+  tip: Wondering how to say my first name?
 
 github:
   username: joaopelinca
@@ -52,7 +55,11 @@ jekyll-archives:
     category: /categories/:name/
 
 # Build settings
-theme: jekyll-theme-chirpy
+# The site uses its own layouts (_layouts/) and stylesheet (assets/css/main.css)
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-archives
 
 collections:
   tabs:
@@ -60,6 +67,10 @@ collections:
     sort_by: order
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/profile_picture.jpg
   - scope:
       path: ""
       type: tabs
@@ -72,7 +83,6 @@ defaults:
     values:
       layout: post
       permalink: /posts/:title/
-      toc: true
 
 # Exclude from processing.
 # The following items will not be processed, by default.

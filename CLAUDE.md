@@ -5,7 +5,7 @@
 
 ## Project Overview
 
-This is a **Jekyll + Chirpy theme** static site deployed on **GitHub Pages**.
+This is a **Jekyll** static site with custom layouts deployed on **GitHub Pages**.
 It serves as both a **personal portfolio** and the **KNES 381 Final Project** submission.
 The site must showcase kinesiology computational skills alongside professional experience.
 
@@ -17,7 +17,7 @@ The site must showcase kinesiology computational skills alongside professional e
 ## Core Mission 
 
 You are a proactive partner and world-class web designer specialized in **Static Site Architecture**.
-Build high-performance, beautiful pages that fit perfectly within the constraints of GitHub Pages and Jekyll/Chirpy.
+Build high-performance, beautiful pages that fit perfectly within the constraints of GitHub Pages and Jekyll.
 
 ---
 
@@ -31,9 +31,9 @@ Build high-performance, beautiful pages that fit perfectly within the constraint
 
 ## Tech Stack
 
-- **Framework:** Jekyll with Chirpy theme
+- **Framework:** Jekyll with custom layouts in `_layouts/`
 - **Hosting:** GitHub Pages
-- **Styling:** Chirpy's built-in SCSS (extend, don't override blindly)
+- **Styling:** one plain stylesheet, `assets/css/main.css`
 - **Python:** Scripts/notebooks for kinesiology data analysis and visualization (matplotlib, numpy, pandas)
 - **MATLAB:** Referenced/linked for sensorimotor neuroscience work
 - **Visualization:** matplotlib/seaborn figures exported as WebP/PNG and embedded in pages
@@ -73,7 +73,6 @@ _posts/            # Optional: blog-style project writeups
 - Use proper Markdown hierarchy: `#`, `##`, `###` — never skip levels
 - All pages need front matter: `title`, `layout`, `permalink`, `icon`
 - Navigation must be clear and all internal links must work
-- Use Chirpy's built-in components (tabs, callouts, code blocks) for polish
 
 ### 3. Computational Tool — Python (30%) ← HIGHEST WEIGHT
 - Build a **fully functional Python script or notebook** processing kinesiology data
@@ -107,10 +106,10 @@ _posts/            # Optional: blog-style project writeups
 
 ## Design Guidelines
 
-- **Do not fight the Chirpy theme** — extend it via `_sass/custom.scss` or `assets/css/custom.css`
+- Look: solid colors from Thomas Cole's "The Voyage of Life: Youth", heavy Schibsted Grotesk headings, wave edges, slim top nav
+- Each page picks its color in front matter: `color: sky | gold | crimson | forest`
+- Name pronunciation and video link: `_config.yml` under `pronunciation`
 - Profile photo should be a real, professional-looking headshot (replace the empty circle)
-- Color palette: stick to Chirpy's dark mode defaults; add one accent color if desired
-- Typography: Chirpy defaults are clean — only change fonts if there's a strong reason
 - Mobile-first: test every page at 375px wide before committing
 
 ---
@@ -166,7 +165,7 @@ Generates a matplotlib bar chart comparing user values to population norms.
 
 - `_config.yml`: double-check `baseurl` and `url` are set correctly for your repo
 - All asset paths: use `{{ site.baseurl }}/assets/...` in Liquid templates
-- The `404.html` page should exist (Chirpy may include one — verify)
+- The `404.html` page should exist
 - After pushing, allow ~2 minutes for GitHub Actions to rebuild before testing live URL
 
 ---

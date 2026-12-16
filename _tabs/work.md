@@ -1,6 +1,7 @@
 ---
 title: Work
-icon: fas fa-briefcase
+color: sky
+blurb: My professional background
 order: 4
 ---
 
