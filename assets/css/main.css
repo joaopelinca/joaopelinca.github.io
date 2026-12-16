@@ -132,7 +132,7 @@ hr { display: none; }
 /* Inner pages */
 .page-title { padding: clamp(36px, 6vw, 84px) var(--gutter) clamp(16px, 2vw, 28px); font-size: clamp(46px, 8.4vw, 116px); line-height: 1; letter-spacing: -0.045em; }
 .post-title { font-size: clamp(38px, 6.4vw, 88px); }
-.post-title span { display: block; margin-top: 16px; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+.post-title span { display: block; margin-top: 16px; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; word-spacing: normal; }
 .rows { padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 104px); display: flex; flex-direction: column; gap: clamp(44px, 5.4vw, 76px); }
 .rows p, .rows ul { margin: 0; }
 .intro { max-width: 60ch; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; font-weight: 500; }
