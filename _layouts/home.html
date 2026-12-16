@@ -11,7 +11,6 @@ layout: default
 <div class="frame">
 <div class="canvas">
 <img src="{{ page.painting.src | relative_url }}" alt="{{ page.painting.alt }}" width="1600" height="1095" fetchpriority="high">
-{% include wave-side.html %}
 </div>
 </div>
 <figcaption>{{ page.painting.caption }}</figcaption>
@@ -19,7 +18,7 @@ layout: default
 <h2 class="tiles-title">{{ page.tiles_title }}</h2>
 <nav class="tiles" aria-label="Sections">
 {%- for tab in site.tabs -%}{%- unless tab.nav == false %}
-<a class="tile color-{{ tab.color }}" href="{{ tab.url | relative_url }}"><h3>{{ tab.title | escape }}<span class="arrow" aria-hidden="true">→</span></h3><p>{{ tab.blurb }}</p></a>
+<a class="tile color-{{ tab.color }}" href="{{ tab.url | relative_url }}"><h3>{{ tab.title | escape }}</h3><p>{{ tab.blurb }}</p></a>
 {%- endunless -%}{%- endfor %}
 </nav>
 </main>

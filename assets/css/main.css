@@ -82,29 +82,26 @@ hr { display: none; }
 
 .tiles-title { grid-area: title; padding: 0 var(--gutter) 14px; font-size: clamp(20px, 2vw, 24px); }
 /* Four tiles: two pairs or one full row. Never 3 + 1. */
-.tiles { grid-area: tiles; display: grid; grid-template-columns: 1fr 1fr; }
+/* Each tile spans two shared rows (title, blurb), so every title sits on the
+   same line and every blurb starts at the same height, centered in its box. */
+.tiles { grid-area: tiles; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
 .tile {
-  background: var(--band); color: var(--on-band); padding: 18px 16px 20px; text-decoration: none;
-  display: flex; flex-direction: column; gap: 6px;
+  background: var(--band); color: var(--on-band); padding: 20px 16px 22px; text-decoration: none; text-align: center;
+  display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 6px; align-content: center;
 }
-.tile:nth-child(odd) { padding-left: var(--gutter); }
-.tile h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: clamp(19px, 2vw, 28px); }
-.tile p { margin: 0; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.4; }
-.arrow { font-weight: 700; transition: transform .2s; }
-.tile:hover .arrow, .tile:focus-visible .arrow { transform: translateX(4px); }
+.tile h3 { align-self: end; font-size: clamp(19px, 2vw, 28px); }
+.tile p { margin: 0; max-width: 24ch; justify-self: center; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.4; }
 .tile:focus-visible { outline-offset: -6px; }
 
 .painting { display: contents; margin: 0; }
-.frame { grid-area: art; }
-.canvas { position: relative; overflow: hidden; aspect-ratio: 1600 / 1095; }
+.frame { grid-area: art; padding: 28px var(--gutter) 0; }
+.canvas { overflow: hidden; aspect-ratio: 1600 / 1095; border-radius: 16px; }
 .canvas img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wave-side { display: none; }
-.painting figcaption { grid-area: caption; padding: 14px var(--gutter); font-size: 15px; background: var(--ground); color: var(--text); }
+.painting figcaption { grid-area: caption; padding: 12px var(--gutter) 28px; font-size: 15px; }
 
 @media (min-width: 620px) {
   .tiles { grid-template-columns: repeat(4, 1fr); }
   .tile { padding-inline: clamp(16px, 2vw, 28px); }
-  .tile:first-child { padding-left: var(--gutter); }
 }
 
 /* Wide, tall-enough screens: everything on the first screen. */
@@ -118,16 +115,14 @@ hr { display: none; }
   }
   .hero { container-type: inline-size; align-self: center; padding: 0 clamp(24px, 3vw, 56px) 16px var(--gutter); }
   /* Name size follows both the column width and the screen height */
-  .hero h1 { font-size: min(25cqi, 13svh); line-height: 0.92; }
-  .second { display: block; }
+  .hero h1 { font-size: min(15.5cqi, 11svh); line-height: 1; white-space: nowrap; }
   .lede { font-size: clamp(16px, 1.25vw, 18px); }
   /* The painting fills its cell as far as it can without cropping */
-  .frame { container-type: size; display: flex; justify-content: flex-end; align-items: flex-end; }
-  .canvas { width: min(100cqw, 100cqh * 1.461); }
-  .wave-side { display: block; position: absolute; top: 0; left: -1px; width: clamp(24px, 3vw, 44px); height: 200%; fill: var(--band); }
+  .frame { container-type: size; display: flex; justify-content: flex-end; align-items: flex-end; padding: 8px var(--gutter) 0 0; }
+  .canvas { width: min(100cqw, 100cqh * 1.461); border-radius: 20px; }
   .tiles-title, .painting figcaption { align-self: center; padding-block: 14px; }
   .tiles-title { white-space: nowrap; }
-  .painting figcaption { padding-left: 0; background: none; color: inherit; font-size: clamp(13px, 1vw, 15px); text-align: right; text-wrap: balance; }
+  .painting figcaption { padding-left: 0; font-size: clamp(13px, 1vw, 15px); text-align: right; text-wrap: balance; }
   .tile { padding-block: clamp(16px, 2.4svh, 26px); }
 }
 
@@ -181,9 +176,7 @@ hr { display: none; }
   .wave { animation: drift 18s linear infinite; }
   .tilde { animation: sway 1.5s cubic-bezier(.4, 0, .3, 1) 3 alternate-reverse; }
   .say:hover .tilde { animation: wiggle .5s ease-in-out infinite alternate; }
-  .wave-side { animation: drift-side 22s linear infinite; }
 }
 @keyframes drift { to { transform: translateX(-25%); } }
 @keyframes sway { from { transform: translateX(-14%) rotate(-9deg); } to { transform: none; } }
 @keyframes wiggle { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
-@keyframes drift-side { to { transform: translateY(-25%); } }
