@@ -56,12 +56,13 @@ hr { display: none; }
 .say .a { position: relative; display: inline-block; }
 .tilde { position: absolute; left: 4%; top: 0.135em; width: 86%; overflow: visible; fill: none; stroke: var(--crimson); stroke-width: 17; stroke-linecap: round; }
 .tip {
-  position: absolute; left: 66%; bottom: 90%; z-index: 2; white-space: nowrap; padding: 10px 18px; border-radius: 999px;
-  background: var(--ink); color: #fff3c4; font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: 0;
+  position: absolute; left: 66%; bottom: 100%; z-index: 2; white-space: nowrap; padding: 10px 18px; border-radius: 999px;
+  background: var(--crimson); color: #fff3c4; font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: 0;
   opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; pointer-events: none;
 }
 .say:focus-visible .tip { opacity: 1; transform: none; }
 @media (hover: hover) { .say:hover .tip { opacity: 1; transform: none; } }
+@media (max-width: 619px) { .tip { display: none; } }
 .lede { max-width: 66ch; margin-top: 20px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; }
 .lede p { margin: 0 0 12px; }
 .painting { margin: 0; }
