@@ -29,6 +29,12 @@ description: >-
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://joaopelinca.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
+# How to say the name: shown under it in the header; "João" links to the video
+pronunciation:
+  ipa: "ʒuˈɐ̃w ˈvɪktər ˈpɛliŋkɐ"
+  video: https://www.youtube.com/watch?v=u1M18ITNnCg
+  tip: How do you say that?
+
 github:
   username: joaopelinca
 

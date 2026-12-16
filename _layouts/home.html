@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="hero">
 <p class="hello">{{ page.title }} I’m</p>
-<h1>Jo<span class="a">a<svg class="tilde" aria-hidden="true" viewBox="0 0 100 40"><path d="M8 28C22 4 38 6 50 18S78 34 92 10"/></svg></span>o Victor</h1>
+<h1><a class="say" href="{{ site.pronunciation.video }}" target="_blank" rel="noopener" aria-label="João (watch how to pronounce it on YouTube)">Jo<span class="a">a<svg class="tilde" aria-hidden="true" viewBox="0 0 100 40"><path d="M8 28C22 4 38 6 50 18S78 34 92 10"/></svg></span>o<span class="tip" aria-hidden="true">{{ site.pronunciation.tip }}</span></a> Victor</h1>
 <div class="lede">{{ content }}</div>
 </div>
 </div>
