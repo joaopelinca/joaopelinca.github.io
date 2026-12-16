@@ -177,6 +177,9 @@ hr { display: none; }
 
 /* Motion */
 @media (prefers-reduced-motion: no-preference) {
+  /* Homepage cards lift toward the visitor on hover or keyboard focus */
+  .tile { transition: transform .25s cubic-bezier(.2, .8, .3, 1.2), box-shadow .25s ease; }
+  .tile:hover, .tile:focus-visible { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 28px -10px #14231a73; }
   .wave { animation: drift 18s linear infinite; }
   .tilde { animation: sway 1.5s cubic-bezier(.4, 0, .3, 1) 3 alternate-reverse; }
   .say:hover .tilde { animation: wiggle .5s ease-in-out infinite alternate; }
