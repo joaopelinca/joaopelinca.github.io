@@ -68,7 +68,7 @@ hr { display: none; }
 .lede { max-width: 66ch; margin-top: 20px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; }
 .lede p { margin: 0 0 12px; }
 .painting { margin: 0; }
-.frame { position: relative; overflow: hidden; aspect-ratio: 16 / 8.4; min-height: 260px; width: 100%; }
+.frame { position: relative; overflow: hidden; aspect-ratio: 16 / 8.4; min-height: 260px; max-height: 820px; width: 100%; }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; transform-origin: 24% 30%; }
 .painting figcaption { padding: 16px var(--gutter); font-size: 16px; }
 .tiles-title { padding: clamp(16px, 2.4vw, 32px) var(--gutter) 24px; font-size: clamp(26px, 2.8vw, 36px); }
