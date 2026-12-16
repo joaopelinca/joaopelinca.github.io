@@ -1,7 +1,8 @@
 ---
 layout: page
 title: Projects & Skills
-icon: fas fa-diagram-project
+color: crimson
+blurb: My work in Python, MATLAB, and other kinesiology tools
 order: 2
 ---
 
@@ -9,7 +10,11 @@ This page collects the computational work I've done in kinesiology courses at th
 
 {% assign sorted_posts = site.posts | sort: "order" %}
 {% for post in sorted_posts %}
-## [{{ post.title }}]({{ post.url | relative_url }})
+{% assign t = post.title | split: " — " %}
+## [{{ t[0] }}]({{ post.url | relative_url }})
+
+{% if t[1] %}**{{ t[1] }}**{% endif %}
+
 {{ post.description }}
 {% unless forloop.last %}
 ---

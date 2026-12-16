@@ -1,6 +1,7 @@
 ---
 title: Volunteering
-icon: fas fa-hands-helping
+color: forest
+blurb: Clinical and adaptive sport experience
 order: 3
 ---
 
