@@ -108,7 +108,7 @@ hr { display: none; }
 .post article p, .post article ul { margin: 0 0 1.1em; }
 .post article > :first-child { margin-top: 0; }
 .post article img { display: block; width: 100%; height: auto; padding: 12px; background: #fff; border-radius: 16px; }
-.post article img ~ em { font-size: 16px; }
+.post article img ~ em { display: block; margin-top: 12px; line-height: 1.5; font-size: 16px; }
 .post iframe { border-radius: 16px; }
 .post-meta { margin: 48px 0 12px; font-weight: 700; }
 .tags { margin: 0 0 32px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
