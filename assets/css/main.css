@@ -52,56 +52,83 @@ hr { display: none; }
 .wave { position: absolute; left: 0; top: -1px; width: 200%; height: clamp(24px, 4vw, 52px); fill: var(--band); }
 .edge { position: relative; overflow: hidden; height: clamp(24px, 4vw, 52px); }
 
-/* Home */
-.hero { padding: 12px var(--gutter) 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px clamp(32px, 5vw, 80px); }
-.hello { margin: 0; font-size: clamp(20px, 2vw, 26px); font-weight: 500; line-height: 1.2; }
-.hero h1 { font-size: clamp(50px, 8vw, 80px); line-height: 1; letter-spacing: -0.035em; word-spacing: 0; white-space: nowrap; }
+/* Home
+   Small screens: name, intro, the four sections, then the painting.
+   Wide screens: one poster-like screen. The four sections keep a fixed, compact
+   height along the bottom; the painting takes whatever room is left, uncropped,
+   so the sections are always visible without scrolling. */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "hero" "title" "tiles" "art" "caption";
+}
+.hero { grid-area: hero; padding: 12px var(--gutter) 28px; display: flex; flex-direction: column; gap: 14px; }
+.hello { margin: 0 0 -6px; font-size: clamp(20px, 2vw, 24px); font-weight: 500; line-height: 1.2; }
+.hero h1 { font-size: clamp(46px, 13vw, 72px); line-height: 0.95; letter-spacing: -0.035em; word-spacing: 0; }
 .say { position: relative; display: inline-block; text-decoration: none; }
 .say .a { position: relative; display: inline-block; }
 .tilde { position: absolute; left: 4%; top: 0.135em; width: 86%; overflow: visible; fill: none; stroke: var(--crimson); stroke-width: 17; stroke-linecap: round; }
 .tip {
   position: absolute; left: 66%; bottom: 100%; z-index: 2; white-space: nowrap; padding: 10px 18px; border-radius: 999px;
   background: var(--crimson); color: #fff3c4; font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: 0;
-  opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; pointer-events: none;
+  visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; pointer-events: none;
 }
-.say:focus-visible .tip { opacity: 1; transform: none; }
-@media (hover: hover) { .say:hover .tip { opacity: 1; transform: none; } }
+.say:focus-visible .tip { visibility: visible; opacity: 1; transform: none; }
+@media (hover: hover) { .say:hover .tip { visibility: visible; opacity: 1; transform: none; } }
 @media (max-width: 619px) { .tip { display: none; } }
-.lede { flex: 1 1 340px; max-width: 520px; font-size: 17px; line-height: 1.45; }
+.lede { max-width: 34em; font-size: 17px; line-height: 1.5; }
 .lede p { margin: 0 0 8px; }
-.tiles-title { padding: 10px var(--gutter) 14px; font-size: clamp(21px, 2vw, 26px); }
-/* Four tiles: two pairs or one full row. Never 3 + 1. */
-.tiles { display: grid; grid-template-columns: 1fr 1fr; }
-.tile { background: var(--band); color: var(--on-band); padding: 16px var(--gutter) 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; text-decoration: none; }
-.tile h3 { font-size: clamp(19px, 2.2vw, 32px); }
-.tile p { margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.4; }
-@media (max-width: 619px) { .tile { padding-inline: 16px; } .tile:nth-child(odd) { padding-left: var(--gutter); } }
-.painting { margin: 0; }
-.frame { position: relative; overflow: hidden; aspect-ratio: 1600 / 1095; }
-.frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wave-side { display: none; }
-.painting figcaption { padding: 14px var(--gutter); font-size: 15px; background: var(--ground); color: var(--text); }
+.lede p:last-child { margin: 0; }
 
-/* Wide screens: one poster-like first screen. The painting is never cropped;
-   its width comes from the height left after the header, caption row and tiles. */
-@media (min-width: 1000px) {
-  .band:has(.home) { min-height: 100svh; display: flex; flex-direction: column; }
-  .home {
-    flex: 1; display: grid;
-    grid-template: auto auto minmax(124px, 1fr) / 1fr min(56vw, (100svh - 292px) * 1.461);
-  }
-  .home .painting { display: contents; }
-  .frame { grid-area: 1 / 2; align-self: end; }
-  .wave-side { display: block; position: absolute; top: 0; left: -1px; width: clamp(24px, 3vw, 44px); height: 200%; fill: var(--band); }
-  .hero { grid-area: 1 / 1; container-type: inline-size; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 14px; padding: 0 clamp(20px, 2.5vw, 40px) 8px var(--gutter); }
-  .hero h1 { font-size: min(31cqi, 16.5svh); line-height: 0.92; }
-  .second { display: block; }
-  .lede { flex: none; }
-  .tiles-title { grid-area: 2 / 1; padding-block: 12px; align-self: center; white-space: nowrap; }
-  .painting figcaption { grid-area: 2 / 2; align-self: center; padding: 12px var(--gutter) 12px 0; background: none; color: inherit; font-size: clamp(13px, 1.1vw, 15px); text-align: right; text-wrap: balance; }
-  .tiles { grid-area: 3 / 1 / auto / -1; grid-template-columns: repeat(4, 1fr); }
-  .tile { padding-inline: clamp(20px, 2.2vw, 32px); }
+.tiles-title { grid-area: title; padding: 0 var(--gutter) 14px; font-size: clamp(20px, 2vw, 24px); }
+/* Four tiles: two pairs or one full row. Never 3 + 1. */
+.tiles { grid-area: tiles; display: grid; grid-template-columns: 1fr 1fr; }
+.tile {
+  background: var(--band); color: var(--on-band); padding: 18px 16px 20px; text-decoration: none;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.tile:nth-child(odd) { padding-left: var(--gutter); }
+.tile h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: clamp(19px, 2vw, 28px); }
+.tile p { margin: 0; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.4; }
+.arrow { font-weight: 700; transition: transform .2s; }
+.tile:hover .arrow, .tile:focus-visible .arrow { transform: translateX(4px); }
+.tile:focus-visible { outline-offset: -6px; }
+
+.painting { display: contents; margin: 0; }
+.frame { grid-area: art; }
+.canvas { position: relative; overflow: hidden; aspect-ratio: 1600 / 1095; }
+.canvas img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wave-side { display: none; }
+.painting figcaption { grid-area: caption; padding: 14px var(--gutter); font-size: 15px; background: var(--ground); color: var(--text); }
+
+@media (min-width: 620px) {
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .tile { padding-inline: clamp(16px, 2vw, 28px); }
   .tile:first-child { padding-left: var(--gutter); }
+}
+
+/* Wide, tall-enough screens: everything on the first screen. */
+@media (min-width: 1000px) and (min-height: 560px) {
+  .band:has(.home) { height: 100svh; display: flex; flex-direction: column; }
+  .home {
+    flex: 1; min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "hero art" "title caption" "tiles tiles";
+  }
+  .hero { container-type: inline-size; align-self: center; padding: 0 clamp(24px, 3vw, 56px) 16px var(--gutter); }
+  /* Name size follows both the column width and the screen height */
+  .hero h1 { font-size: min(25cqi, 13svh); line-height: 0.92; }
+  .second { display: block; }
+  .lede { font-size: clamp(16px, 1.25vw, 18px); }
+  /* The painting fills its cell as far as it can without cropping */
+  .frame { container-type: size; display: flex; justify-content: flex-end; align-items: flex-end; }
+  .canvas { width: min(100cqw, 100cqh * 1.461); }
+  .wave-side { display: block; position: absolute; top: 0; left: -1px; width: clamp(24px, 3vw, 44px); height: 200%; fill: var(--band); }
+  .tiles-title, .painting figcaption { align-self: center; padding-block: 14px; }
+  .tiles-title { white-space: nowrap; }
+  .painting figcaption { padding-left: 0; background: none; color: inherit; font-size: clamp(13px, 1vw, 15px); text-align: right; text-wrap: balance; }
+  .tile { padding-block: clamp(16px, 2.4svh, 26px); }
 }
 
 /* Inner pages */
