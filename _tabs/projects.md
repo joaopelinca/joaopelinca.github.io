@@ -16,6 +16,8 @@ This page collects the computational work I've done in kinesiology courses at th
 {% if t[1] %}**{{ t[1] }}**{% endif %}
 
 {{ post.description }}
+
+[Read the write-up]({{ post.url | relative_url }}){: .more aria-label="Read the write-up: {{ t[0] }}" }
 {% unless forloop.last %}
 ---
 {% endunless %}

@@ -92,6 +92,8 @@ hr { display: none; }
 .row h2 { font-size: clamp(26px, 2.8vw, 36px); }
 .row h2 a { text-decoration: none; }
 .row h2 a:hover { text-decoration: underline wavy 2px; text-underline-offset: 7px; }
+.more { display: inline-block; padding-block: 6px; font-weight: 700; text-decoration: underline wavy 2px; text-underline-offset: 7px; }
+.more:hover { text-decoration-style: solid; }
 .row ul { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 700; }
 .portrait { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 24px; }
 
