@@ -5,6 +5,7 @@
   --gold: #edb72b;
   --crimson: #9c2b45;
   --forest: #1e3b29;
+  --river: #2c5573;
   --ground: #f7f9f4;
   --text: var(--ink);
   --line: #14231a33;
@@ -16,6 +17,7 @@
 .color-gold { --band: var(--gold); --on-band: var(--ink); }
 .color-crimson { --band: var(--crimson); --on-band: #fff3c4; }
 .color-forest { --band: var(--forest); --on-band: #f2f5df; }
+.color-river { --band: var(--river); --on-band: #eef5f9; }
 
 * { box-sizing: border-box; }
 body {

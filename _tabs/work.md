@@ -1,6 +1,6 @@
 ---
 title: Work
-color: sky
+color: river
 blurb: My professional background
 order: 4
 ---
